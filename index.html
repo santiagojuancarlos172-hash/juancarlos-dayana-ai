@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b27"><meta name="description" content="JUANCARLOS DAYANA AI: creador de videos con IA.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>JUANCARLOS DAYANA AI</title>
+<style>
+:root{color-scheme:dark;--panel:#10251a;--green:#b6f2c6;--muted:#a8b9ad;--line:#294535}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#102f20,#08140e 55%);color:#f4fff6;font:16px system-ui;min-height:100vh}.wrap{max-width:720px;margin:auto;padding:22px 16px 48px}.brand{display:flex;align-items:center;gap:12px;margin:12px 0 24px}.logo{width:54px;height:54px;border-radius:16px;background:#b6f2c6;color:#123b27;display:grid;place-items:center;font-size:27px}.brand h1{font-size:19px;line-height:1.2;margin:0}.brand p,.hint,.foot{color:var(--muted)}.brand p{margin:4px 0 0;font-size:13px}.card{background:#10251aeb;border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}h2{font-size:20px;margin:0 0 14px}label{display:block;color:var(--green);font-size:14px;margin:14px 0 7px}textarea,select{width:100%;border:1px solid #385744;background:#09170f;color:white;border-radius:12px;padding:13px;font:inherit}textarea{min-height:120px;resize:vertical}button{border:0;border-radius:13px;padding:14px 17px;font:700 16px system-ui}.primary{background:#b6f2c6;color:#103a25;width:100%;margin-top:16px}.secondary{background:#1b3928;color:#e8ffed;border:1px solid #385744;width:100%;margin-top:10px}.hint,.status{font-size:13px;line-height:1.5}.status{color:#dfffe6;background:#09170f;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.foot{text-align:center;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body><main class="wrap">
+<header class="brand"><div class="logo">▶</div><div><h1>JUANCARLOS DAYANA AI</h1><p>Tu espacio para crear videos con inteligencia artificial</p></div></header>
+<section class="card"><h2>🎬 Crear un video</h2>
+<label for="prompt">¿Qué video quieres crear?</label><textarea id="prompt" placeholder="Ejemplo: Un video vertical de una persona presentando un producto..."></textarea>
+<div class="grid"><div><label for="platform">Plataforma</label><select id="platform"><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Instagram</option></select></div><div><label for="format">Formato</label><select id="format"><option value="9:16">Vertical 9:16</option><option value="16:9">Horizontal 16:9</option><option value="1:1">Cuadrado 1:1</option></select></div></div>
+<div class="grid"><div><label for="style">Estilo</label><select id="style"><option>UGC realista</option><option>Cinematográfico</option><option>Anime</option><option>Animación 3D</option></select></div><div><label for="duration">Duración deseada</label><select id="duration"><option value="15">15 segundos</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="180">3 minutos</option><option value="600">10 minutos</option><option value="1800">30 minutos</option></select></div></div>
+<label for="presenter">Presentador</label><select id="presenter"><option>Sin presentador</option><option>Presentador virtual</option><option>Presentador de productos</option><option>Narrador</option><option>Anfitrión educativo</option></select>
+<button class="primary" id="create">Preparar solicitud de video</button>
+<div class="status" id="status" role="status">Interfaz lista. El motor de generación todavía debe conectarse para producir videos reales.</div>
+<button class="secondary" id="copy">Copiar mi solicitud</button>
+<p class="hint">Esta primera versión es una interfaz web instalable. Todavía no genera videos; no introduzcas datos privados en las instrucciones.</p>
+</section>
+<section class="card"><h2>📲 Instalar en tu Samsung</h2><p class="hint">Cuando la web esté publicada, abre el menú de Chrome y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.</p></section>
+<p class="foot">JUANCARLOS DAYANA AI · Versión inicial web</p></main>
+<script>
+const $=id=>document.getElementById(id);
+function requestText(){return ['Proyecto: JUANCARLOS DAYANA AI','Idea: '+$('prompt').value,'Plataforma: '+$('platform').value,'Formato: '+$('format').value,'Estilo: '+$('style').value,'Duración: '+$('duration').value+' segundos','Presentador: '+$('presenter').value].join('\n')}
+$('create').addEventListener('click',()=>{if(!$('prompt').value.trim()){$('status').textContent='Escribe primero la idea de tu video.';return}$('status').textContent='Solicitud preparada. Falta conectar el motor de generación de video; por ahora puedes copiarla.'});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(requestText());$('status').textContent='Solicitud copiada.'}catch(e){$('status').textContent=requestText()}});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

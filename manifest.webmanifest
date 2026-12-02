@@ -1,0 +1,18 @@
+{
+  "name": "JUANCARLOS DAYANA AI",
+  "short_name": "JUANCARLOS AI",
+  "description": "Creador de videos con IA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08140e",
+  "theme_color": "#123b27",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
